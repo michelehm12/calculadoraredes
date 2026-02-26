@@ -1,0 +1,234 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f4f7fc;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        /* Encabezado */
+        .header {
+            background: linear-gradient(135deg, #0b2b44, #123b5e);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header h1 {
+            font-weight: 400;
+            font-size: 2rem;
+        }
+        .header h1 span {
+            font-weight: 700;
+            color: #ffd966;
+        }
+        .badge {
+            background: #ffd966;
+            color: #0b2b44;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        /* Espacios de anuncios (solo estructura) */
+        .ad-horizontal {
+            background: #e9eef3;
+            border: 2px dashed #a0b8cc;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin: 25px 0;
+            color: #4a5f73;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: background 0.2s;
+        }
+        .ad-horizontal:hover {
+            background: #dfe6ed;
+        }
+        .ad-sidebar {
+            background: #e9eef3;
+            border: 2px dashed #a0b8cc;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            color: #4a5f73;
+            font-weight: 500;
+            height: 100%;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        /* Layout principal con 3 columnas (contenido + sidebar ads) */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 25px;
+        }
+        .content-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        /* Tarjetas de calculadoras */
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 25px 30px;
+            box-shadow: 0 12px 30px rgba(0, 20, 30, 0.08);
+            transition: 0.2s;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .card-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #123b5e;
+            margin-bottom: 20px;
+            border-left: 6px solid #ffb347;
+            padding-left: 18px;
+        }
+        /* formularios */
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+            margin-bottom: 25px;
+        }
+        .input-group {
+            flex: 1 1 200px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #2c577a;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 18px;
+            font-size: 1rem;
+            background: #fafcff;
+            transition: 0.15s;
+        }
+        .input-group input:focus {
+            border-color: #ff9f4b;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 159, 75, 0.2);
+        }
+        .btn {
+            background: #ffb347;
+            color: #0b2b44;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid transparent;
+        }
+        .btn:hover {
+            background: #ffa01c;
+            transform: scale(0.98);
+            box-shadow: 0 10px 20px rgba(255, 160, 0, 0.2);
+        }
+        .btn-outline {
+            background: white;
+            border: 1px solid #123b5e;
+            color: #123b5e;
+        }
+        .btn-outline:hover {
+            background: #ebf3fa;
+        }
+        /* Tablas de resultados */
+        .result-box {
+            background: #f0f5fa;
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .info-item {
+            background: white;
+            border-radius: 18px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+        .info-item strong {
+            color: #1f486b;
+            display: block;
+            font-size: 0.9rem;
+        }
+        .info-item span {
+            font-size: 1.3rem;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #d9e4ee;
+            color: #0f344d;
+            padding: 12px 10px;
+            font-weight: 600;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #cbd6e3;
+            font-family: 'Courier New', monospace;
+        }
+        .wildcard {
+            background: #e7edf5;
+            border-radius: 30px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: monospace;
+            font-size: 1.1rem;
+        }
+        .note {
+            color: #456f8c;
+            font-style: italic;
+            margin-top: 12px;
+            font-size: 0.95rem;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #456f8c;
+            font-size: 0.9rem;
+        }
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #b3c9dd, transparent);
+            margin: 20px 0;
+        }
+ 

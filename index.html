@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora IP · VLSM · FLSM · Redes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="logica.js">
+
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>🌐 <span>IP·SUBNET</span> TOOLKIT</h1>
+            <p style="opacity:0.8; margin-top: 5px;">VLSM · FLSM · Calculadora IP · Wildcard</p>
+        </div>
+        <div class="badge">⚡ Versión 0.38 · Private BETA</div>
+    </div>
+
+    <!-- Anuncio horizontal superior -->
+    <div class="ad-horizontal">
+        📢 ESPACIO PUBLICITARIO 728x90 (o responsive) — COLOCA TU CÓDIGO ADSENSE
+    </div>
+
+    <!-- Grid principal (contenido + sidebar derecho ads) -->
+    <div class="main-grid">
+        <!-- COLUMNA IZQUIERDA: todas las calculadoras -->
+        <div class="content-grid">
+            
+            <!-- ========== CALCULADORA IP BÁSICA (Captura 1) ========= -->
+            <div class="card">
+                <div class="card-title">🔢 Calculadora IP (red/host)</div>
+                <div class="form-row">
+                    <div class="input-group" style="flex:2;">
+                        <label>Dirección (Host o Red)</label>
+                        <input type="text" id="ipAddress" value="192.168.1.0/24" placeholder="ej. 192.168.1.0/24">
+                    </div>
+                    <div class="input-group">
+                        <label>Máscara (opcional)</label>
+                        <input type="text" id="optionalMask" placeholder="255.255.255.0 o /24">
+                    </div>
+                    <div>
+                        <button class="btn" id="calcIpBtn">Calcular</button>
+                    </div>
+                </div>
+                <!-- Resultados estilo captura 1 -->
+                <div id="ipResult" class="result-box">
+                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                        <span><strong>Address:</strong> 192.168.1.0</span>
+                        <span><strong>Netmask:</strong> 255.255.255.0 = 24</span>
+                    </div>
+                    <div class="wildcard">Wildcard: 0.0.0.255 &nbsp; 11111111.11111111.11111111.00000000</div>
+                    <hr>
+                    <div class="info-grid">
+                        <div class="info-item"><strong>Network</strong> <span>192.168.1.0/24</span></div>
+                        <div class="info-item"><strong>HostMin</strong> <span>192.168.1.1</span></div>
+                        <div class="info-item"><strong>HostMax</strong> <span>192.168.1.254</span></div>
+                        <div class="info-item"><strong>Broadcast</strong> <span>192.168.1.255</span></div>
+                        <div class="info-item"><strong>Hosts/Net</strong> <span>254</span></div>
+                    </div>
+                    <div class="note">🏷️ Class C, Private Internet</div>
+                </div>
+            </div>
+
+            <!-- ========== CALCULADORA FLSM (Captura 2) ========= -->
+            <div class="card">
+                <div class="card-title">📐 FLSM — Subneteo de máscara fija</div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Dirección IP</label>
+                        <input type="text" id="flsmIp" value="192.168.10.0" placeholder="ej. 192.168.10.0">
+                    </div>
+                    <div class="input-group">
+                        <label>Prefijo de red (1-32)</label>
+                        <input type="number" id="flsmPrefix" value="24" min="1" max="32" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label>Número de subredes</label>
+                        <input type="number" id="flsmSubnets" value="4" min="1" step="1">
+                    </div>
+                    <div>
+                        <button class="btn" id="calcFlsmBtn">Calcular FLSM</button>
+                    </div>
+                </div>
+                <div id="flsmResult" class="result-box">
+                    <p style="text-align:center; color:#3b5e7e;">Las subredes aparecerán aquí tras el cálculo.</p>
+                </div>
+            </div>
+
+            <!-- ========== CALCULADORA VLSM (extra feature) ========= -->
+            <div class="card">
+                <div class="card-title">🧩 VLSM — Longitud variable (personalizable)</div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Red base</label>
+                        <input type="text" id="vlsmNetwork" value="192.168.0.0/24" placeholder="ej. 10.0.0.0/24">
+                    </div>
+                    <div class="input-group">
+                        <label>Hosts requeridos (separados por coma)</label>
+                        <input type="text" id="vlsmHosts" value="50,25,10,5" placeholder="ej. 50,25,10,5">
+                    </div>
+                    <div>
+                        <button class="btn" id="calcVlsmBtn">Calcular VLSM</button>
+                    </div>
+                </div>
+                <div id="vlsmResult" class="result-box">
+                    <table id="vlsmTable">
+                        <thead><tr><th>Subred</th><th>CIDR</th><th>Rango usable</th><th>Broadcast</th><th>Hosts</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                    <p class="note">📌 Orden decreciente de hosts. Asigna subredes automáticamente.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- COLUMNA DERECHA (SIDEBAR) para anuncios verticales -->
+        <div class="sidebar-ads">
+            <div class="ad-sidebar" style="margin-bottom: 25px;">
+                📲 ANUNCIO 300x600<br> (o múltiples)
+            </div>
+            <div class="ad-sidebar" style="margin-bottom: 25px;">
+                📲 ANUNCIO 300x250
+            </div>
+            <div class="ad-sidebar">
+                📲 ANUNCIO 300x600<br> (skyscraper)
+            </div>
+        </div>
+    </div>
+
+    <!-- Anuncio horizontal inferior -->
+    <div class="ad-horizontal" style="margin-top: 25px;">
+        📢 ESPACIO INFERIOR 728x90 — IDEAL PARA ADSENSE
+    </div>
+
+    <div class="footer">
+        ⚙️ Más información, herramientas de red · <strong>FLSM / VLSM / IP Calculator</strong> · Diseño profesional 2025
+    </div>
+</div>
+
+
+</body>
+</html>
